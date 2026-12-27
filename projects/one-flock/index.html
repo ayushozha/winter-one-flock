@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Flock · Lagoon watch</title>
+<meta name="description" content="A shared field notebook for learning how overlapping views change a bird count.">
+<link rel="preload" as="image" href="assets/marsh.png">
+<link rel="preload" as="image" href="assets/birds.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#count"><i class="bird b1"></i>One Flock</a>
+<nav><a id="jump" href="#count">Count</a><button id="method">Method</button><button id="room">Live room</button></nav>
+</div></header>
+<main id="count">
+<div class="panorama"><div class="wrap heading">
+<div id="mode">Practice round 01</div>
+<h1>Lagoon watch</h1>
+<p>Three stations. One moment on the water.</p>
+</div></div>
+<div class="wrap grid">
+<section class="field">
+<div class="upper"><h2>Your sightings</h2><div class="tabs" role="group" aria-label="Observation station">
+<button data-station="0" aria-pressed="true">Pier</button><button data-station="1" aria-pressed="false">Hide</button><button data-station="2" aria-pressed="false">Path</button></div></div>
+<div id="species"></div>
+</section>
+<section class="results">
+<h2>Count together</h2>
+<div id="total" aria-live="polite"><strong id="minimum">14</strong> <span id="unit">birds</span></div>
+<p class="explain">The minimum seen across all three stations.</p>
+<div id="stations"></div>
+<div id="sharing" hidden><label for="link">Anyone with this link can edit for two hours.</label><input id="link" readonly></div>
+<button class="primary" id="share">Share room</button>
+<div id="message" role="status"></div>
+</section>
+</div>
+<div class="wrap extras"><span id="hint">Simulated sightings · Practice on your own or invite a friend.</span><div><button id="report">Compare counts <span aria-hidden="true">↗</span></button><button id="csv">Export CSV</button><button id="reset">Next round</button></div></div>
+</main>
+<dialog id="panel" aria-labelledby="title">
+<form method="dialog"><button class="close" aria-label="Close" value="cancel">×</button></form>
+<section id="detail"></section>
+</dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

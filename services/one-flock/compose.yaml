@@ -1,0 +1,48 @@
+name: winterlabs-one-flock
+services:
+  marsh:
+    image: ghcr.io/convex/convex-backend@sha256:3556a7d15dfd037b0c82c2dba3f4d7103eb800a1d11de4112a5460f336f8a06b
+    networks: [lagoon]
+    volumes: ["birds:/convex/data"]
+    restart: unless-stopped
+    mem_limit: 1200m
+    cpus: 1.25
+    environment:
+      CONVEX_CLOUD_ORIGIN: http://marsh:3210
+      CONVEX_SITE_ORIGIN: http://marsh:3211
+      DISABLE_BEACON: "1"
+      DISABLE_METRICS_ENDPOINT: "true"
+      RUST_LOG: error
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3210/version"]
+      interval: 5s
+      timeout: 4s
+      retries: 22
+  sightings:
+    build: .
+    networks: [lagoon]
+    depends_on:
+      marsh:
+        condition: service_healthy
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 96
+    mem_limit: 450m
+    cpus: 0.8
+    tmpfs: ["/tmp:size=16m"]
+    environment:
+      FLOCK_DB: http://marsh:3210
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/one-flock/api/status').then(r=>process.exit(r.ok?0:1))"]
+      interval: 20s
+      timeout: 4s
+      start_period: 6s
+      retries: 6
+volumes:
+  birds:
+networks:
+  lagoon:
+    internal: true
