@@ -1,0 +1,8 @@
+services:
+  sightings:
+    networks: [lagoon, local]
+    ports: ["127.0.0.1:19603:8081"]
+    environment:
+      FLOCK_LOCAL: "1"
+networks:
+  local: {}

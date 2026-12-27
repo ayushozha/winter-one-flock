@@ -1,0 +1,16 @@
+services:
+  sightings:
+    networks: [lagoon, coolify]
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: coolify
+      traefik.http.routers.winterlabs-flock.rule: Host(`winterlabs.srv1165436.hstgr.cloud`) && PathPrefix(`/one-flock/api/`)
+      traefik.http.routers.winterlabs-flock.priority: "203"
+      traefik.http.routers.winterlabs-flock.entrypoints: https
+      traefik.http.routers.winterlabs-flock.tls: "true"
+      traefik.http.routers.winterlabs-flock.tls.certresolver: letsencrypt
+      traefik.http.routers.winterlabs-flock.service: winterlabs-flock
+      traefik.http.services.winterlabs-flock.loadbalancer.server.port: "8081"
+networks:
+  coolify:
+    external: true

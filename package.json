@@ -1,0 +1,17 @@
+{
+  "name": "winter-one-flock",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare simultaneous bird counts from three viewpoints and see how one flock can appear on three lists.",
+  "homepage": "https://winterlabs.srv1165436.hstgr.cloud/one-flock/",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test projects/one-flock/count.test.mjs",
+    "start": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "e2e": "python test/flows.py one-flock"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
